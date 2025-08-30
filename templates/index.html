@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Token Length Checker</title>
+    <script>
+        function checkTokens() {
+            const paragraph = document.getElementById("paragraph").value;
+            
+            fetch('/count_tokens', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ paragraph: paragraph })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("tokenCount").innerText = `Token count: ${data.token_count}`;
+            })
+            .catch(error => console.error('Error:', error));
+        }
+    </script>
+</head>
+<body>
+    <div style="text-align: center; padding: 50px;">
+        <h1>Token Length Checker</h1>
+        <textarea id="paragraph" rows="6" cols="50" placeholder="Enter your paragraph here..."></textarea><br><br>
+        <button onclick="checkTokens()">Check Token Count</button><br><br>
+        <h2 id="tokenCount">Token count: 0</h2>
+    </div>
+</body>
+</html>
